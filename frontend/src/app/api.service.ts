@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, inject, signal, isDevMode } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 const SUPA_URL = 'https://roszrsopupikcxcyiuai.supabase.co';
@@ -66,7 +66,7 @@ export const WA_NUMBER = '966573525073';
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private http = inject(HttpClient);
-  private base = 'http://localhost:3000';
+  private base = isDevMode() ? 'http://localhost:3000' : 'https://snoodspa.onrender.com';
 
   /** The service or package a guest picked on the page, e.g. 'service:<id>'. */
   choice = signal('');

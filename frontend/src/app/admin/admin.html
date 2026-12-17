@@ -1,0 +1,97 @@
+<main class="admin">
+  <header class="top">
+    <b>Snood admin</b>
+    @if (token()) { <button class="link" (click)="logout()">Log out</button> }
+  </header>
+
+  @if (!token()) {
+    <form class="login" (ngSubmit)="login()">
+      <h2>Admin login</h2>
+      <label>Email <input name="email" type="email" [(ngModel)]="email" autocomplete="username"></label>
+      <label>Password <input name="password" type="password" [(ngModel)]="password" autocomplete="current-password"></label>
+      @if (loginError()) { <p class="error" role="alert">{{ loginError() }}</p> }
+      <button class="btn" type="submit" [disabled]="busy()">{{ busy() ? 'Logging in...' : 'Log in' }}</button>
+    </form>
+  } @else {
+    <div class="stats">
+      <div><span>New</span><b>{{ count('new') }}</b></div>
+      <div><span>Confirmed</span><b>{{ count('confirmed') }}</b></div>
+      <div><span>Done</span><b>{{ count('done') }}</b></div>
+      <div><span>Cancelled</span><b>{{ count('cancelled') }}</b></div>
+    </div>
+
+    <div class="tabs">
+      @for (t of ['all', 'new', 'confirmed', 'done', 'cancelled']; track t) {
+        <button [class.on]="filter() === t" (click)="filter.set(t)">{{ t }}</button>
+      }
+      <button class="link" (click)="load()">Refresh</button>
+    </div>
+
+    <div class="layout">
+      <div class="list">
+        @for (b of visible(); track b.id) {
+          <button class="row" [class.sel]="open()?.id === b.id" (click)="select(b)">
+            <div>
+              <strong>{{ b.guest_name }}</strong>
+              <span>{{ target(b) }} · {{ b.area }}</span>
+              <span>{{ b.preferred_at | date:'EEE d MMM, h:mm a':'+0300' }}</span>
+            </div>
+            <em [class]="'st ' + b.status">{{ b.status }}</em>
+          </button>
+        } @empty {
+          <p class="empty">No requests here yet.</p>
+        }
+      </div>
+
+      @if (open(); as b) {
+        <aside class="detail">
+          <h3>{{ b.guest_name }}</h3>
+          <p class="meta">Received {{ b.created_at | date:'d MMM, h:mm a':'+0300' }}</p>
+
+          <div class="actions">
+            <a class="btn small" [href]="call(b)">Call</a>
+            <a class="btn small" [href]="wa(b, 'none')" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+
+          <dl>
+            <dt>Phone</dt><dd>{{ b.phone }}</dd>
+            <dt>Request</dt><dd>{{ target(b) }} @if (price(b) !== null) { · {{ price(b) }} SR }</dd>
+            <dt>When</dt><dd>{{ b.preferred_at | date:'EEE d MMM y, h:mm a':'+0300' }}</dd>
+            @if (b.alt_preferred_at) { <dt>Second choice</dt><dd>{{ b.alt_preferred_at | date:'EEE d MMM, h:mm a':'+0300' }}</dd> }
+            <dt>People</dt><dd>{{ b.people_count }}</dd>
+            <dt>Therapist</dt><dd>{{ pref(b.therapist_pref) }}</dd>
+            <dt>Area</dt><dd>{{ b.area }}</dd>
+            @if (b.address) { <dt>Address</dt><dd>{{ b.address }}</dd> }
+            @if (b.map_link) { <dt>Map</dt><dd><a [href]="b.map_link" target="_blank" rel="noopener noreferrer">Open map</a></dd> }
+            @if (b.guest_notes) { <dt>Guest notes</dt><dd>{{ b.guest_notes }}</dd> }
+          </dl>
+
+          <h4>Your side</h4>
+          <label>Status
+            <select name="status" [(ngModel)]="edit.status">
+              <option value="new">New</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="done">Done</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </label>
+          <label>Final price (SR) <input name="fp" type="number" min="0" [(ngModel)]="edit.final_price"></label>
+          <label>Therapist <input name="th" [(ngModel)]="edit.therapist_name"></label>
+          <label class="check"><input name="paid" type="checkbox" [(ngModel)]="edit.paid"> Paid</label>
+          <label>Private notes <textarea name="an" rows="3" [(ngModel)]="edit.admin_notes"></textarea></label>
+
+          <div class="actions">
+            <button class="btn small" (click)="save()">Save</button>
+            <button class="btn small" (click)="save('confirmed')">Confirm</button>
+            <button class="btn small ghost" (click)="save('cancelled')">Decline</button>
+          </div>
+          <div class="actions">
+            <a class="btn small ghost" [href]="wa(b, 'confirm')" target="_blank" rel="noopener">Send confirmation</a>
+            <a class="btn small ghost" [href]="wa(b, 'decline')" target="_blank" rel="noopener">Suggest another time</a>
+          </div>
+          @if (message()) { <p class="meta">{{ message() }}</p> }
+        </aside>
+      }
+    </div>
+  }
+</main>

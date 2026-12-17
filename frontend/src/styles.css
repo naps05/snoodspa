@@ -1,0 +1,26 @@
+:root {
+  --bg: #0b2a1e;
+  --bg2: #103826;
+  --deep: #061a12;
+  --ink: #f3ecd9;
+  --mute: #b9c4b4;
+  --gold: #d9b45b;
+  --gold2: #f2d88a;
+  --line: rgba(217, 180, 91, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.65 Tajawal, system-ui, sans-serif;
+}
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+}
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

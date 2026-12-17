@@ -1,0 +1,153 @@
+<nav class="nav">
+  <a class="brand" href="#top" aria-label="Snood Spa Home Wellness, back to top">
+    <img src="img/snood-mark.svg" alt="" width="48" height="39">
+    <span>Snood</span>
+  </a>
+  <div class="links">
+    <a href="#services">Services</a>
+    <a href="#packages">Packages</a>
+    <a href="#about">About</a>
+    <a class="cta" href="#book">Book</a>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="hero">
+    <div class="copy">
+      <p class="ar ar-display name" lang="ar">سنود سبا للعافية المنزلية</p>
+      <h1>The spa comes to your home</h1>
+      <p class="ar ar-display tag" lang="ar">مساحتك .. راحتك .. صحتك</p>
+      <p class="lead">Professional spa and massage in Riyadh, for men and women. Your space, your peace.</p>
+      <div class="actions">
+        <a class="btn" href="#book">Request a booking</a>
+        <a class="btn outline" [href]="wa('Hello Snood Spa, I would like to book a session.')" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+    </div>
+    <div class="arch">
+      <img src="img/hero.webp" width="960" height="960" fetchpriority="high"
+           alt="Snood Spa Home Wellness logo with candles, flowers and spa stones">
+    </div>
+  </div>
+</header>
+
+<ul class="pillars">
+  <li>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c4 4 4 9 0 16-4-7-4-12 0-16ZM16 20C9 19 5 15 4 10c6 0 10 3 12 10Zm0 0c7-1 11-5 12-10-6 0-10 3-12 10ZM16 21c-5 3-9 3-12 3 3 3 7 4 12 4s9-1 12-4c-3 0-7 0-12-3Z"/></svg>
+    <b>Relax</b><span class="ar" lang="ar">استرخاء</span>
+  </li>
+  <li>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7L16 3Zm-4 12 3 3 6-7"/></svg>
+    <b>Recharge</b><span class="ar" lang="ar">تجديد النشاط</span>
+  </li>
+  <li>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S4 20 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 16-12 16Z"/></svg>
+    <b>Wellness</b><span class="ar" lang="ar">عافية</span>
+  </li>
+  <li>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 16 4l13 11M7 13v15h18V13M13 28v-8h6v8"/></svg>
+    <b>At your home</b><span class="ar" lang="ar">في منزلك</span>
+  </li>
+</ul>
+
+<section id="services" class="wrap">
+  <div class="head">
+    <h2>Services <span class="ar ar-display" lang="ar">خدماتنا</span></h2>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 3c3 3 3 8 0 14-3-6-3-11 0-14ZM12 17c-5-1-8-4-9-8 5 0 8 3 9 8Zm0 0c5-1 8-4 9-8-5 0-8 3-9 8Z"/></svg><i></i></div>
+    <p class="intro">Every service is delivered at your home. Book online, or ask us on WhatsApp.</p>
+  </div>
+  @if (svcFailed()) {
+    <p class="soft">We couldn't load the service list just now. Message us on WhatsApp and we will help right away.</p>
+  }
+  <div class="grid">
+    @for (s of services(); track s.id) {
+      <article class="svc">
+        <img class="ico" [src]="icon(s.name_en)" alt="" width="56" height="56" loading="lazy">
+        <div class="txt">
+          <h3>{{ s.name_en }}</h3>
+          <span class="ar ar-svc" lang="ar">{{ s.name_ar }}</span>
+          <span class="mins">{{ s.duration_mins ? s.duration_mins + ' mins' : 'Duration on request' }}</span>
+        </div>
+        <div class="price">{{ s.price_sar }}<small>SR</small></div>
+        <div class="acts">
+          <a class="act main" href="#book" (click)="choose('service', s.id)">Book online</a>
+          <a class="act" [href]="wa('Hello Snood Spa, I would like to book: ' + s.name_en)" target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section id="packages" class="pk">
+  <div class="wrap">
+    <div class="head">
+      <h2>Packages <span class="ar ar-display" lang="ar">باقاتنا</span></h2>
+      <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 3c3 3 3 8 0 14-3-6-3-11 0-14ZM12 17c-5-1-8-4-9-8 5 0 8 3 9 8Zm0 0c5-1 8-4 9-8-5 0-8 3-9 8Z"/></svg><i></i></div>
+      <p class="intro">Full spa journeys in one visit, at your home.</p>
+    </div>
+    @if (pkFailed()) {
+      <p class="soft">We couldn't load the packages just now. Message us on WhatsApp and we will help right away.</p>
+    }
+    <div class="rows">
+      @for (p of packages(); track p.id) {
+        <article [class]="'prow ' + p.tier">
+          <div class="crest">
+            <svg class="crown" viewBox="0 0 32 20" aria-hidden="true"><path d="M2 18 4 5l7 7 5-10 5 10 7-7 2 13Z"/></svg>
+            <span class="pre">Snood</span>
+            <h3>{{ tierName(p) }}</h3>
+            <span class="pre">Package</span>
+          </div>
+          <ul class="parts">
+            @for (i of p.items; track i.en) {
+              <li>
+                <img [src]="thumb(i.en)" alt="" width="64" height="64" loading="lazy">
+                <span>{{ i.en }}</span>
+                <em class="ar" lang="ar">{{ i.ar }}</em>
+              </li>
+            }
+          </ul>
+          <div class="deal">
+            <span class="dur">{{ p.duration_mins }} mins</span>
+            <b class="cost">{{ p.price_sar }}<small>SR</small></b>
+            <a class="btn" href="#book" (click)="choose('package', p.id)">Book online</a>
+            <a class="wa-link" [href]="wa('Hello Snood Spa, I would like to book the ' + p.name_en + ' package.')" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="head">
+    <h2>About Snood</h2>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 3c3 3 3 8 0 14-3-6-3-11 0-14ZM12 17c-5-1-8-4-9-8 5 0 8 3 9 8Zm0 0c5-1 8-4 9-8-5 0-8 3-9 8Z"/></svg><i></i></div>
+  </div>
+  <div class="about">
+    <div>
+      <h3>Our mission</h3>
+      <p>To provide professional, high-quality, and personalized spa and massage services in the comfort of our clients’ homes, promoting relaxation, relieving stress, and enhancing overall wellness.</p>
+    </div>
+    <div>
+      <h3>Our vision</h3>
+      <p>To become one of the most trusted home wellness and massage brands in Saudi Arabia, known for excellence, professionalism, and luxury spa experiences in every home.</p>
+    </div>
+  </div>
+</section>
+
+<app-booking-form />
+
+<app-track-booking />
+
+<section id="contact" class="contact">
+  <div class="inner">
+    <h2>Book your session</h2>
+    <p class="intro">Tell us the service, the day, and your area in Riyadh. We come to you.</p>
+    <a class="tel" href="tel:+966573525073">057 352 5073</a>
+    <a class="btn" [href]="wa('Hello Snood Spa, I would like to book a session.')" target="_blank" rel="noopener">Message on WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <img src="img/snood-mark.svg" alt="" width="58" height="47">
+  <p>Snood Spa Home Wellness · Riyadh, Saudi Arabia</p>
+</footer>

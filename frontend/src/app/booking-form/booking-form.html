@@ -1,0 +1,92 @@
+<section id="book" class="book">
+  <div class="box">
+    <h2>Request a booking</h2>
+    <p class="note">We confirm your booking once we've checked availability. Nothing is final until we message you.</p>
+
+    @if (state() === 'done') {
+      <div class="done">
+        <h3>Request received</h3>
+        <p>Thank you. We will contact you shortly on WhatsApp or by phone to confirm your time.</p>
+        @if (token()) {
+          <p>Your reference is <b>{{ ref() }}</b>. Save this link to check your booking status any time. No login needed.</p>
+          <p class="link"><a [href]="link()">{{ link() }}</a></p>
+          <button class="btn" type="button" (click)="copy()">{{ copied() ? 'Link copied' : 'Copy link' }}</button>
+        }
+      </div>
+    } @else {
+      <form (ngSubmit)="submit()" #form="ngForm" novalidate>
+        <div class="row">
+          <label>Full name *
+            <input name="guest_name" [(ngModel)]="f.guest_name" autocomplete="name">
+          </label>
+          <label>Phone *
+            <input name="phone" type="tel" inputmode="tel" placeholder="05XXXXXXXX" [(ngModel)]="f.phone" autocomplete="tel">
+          </label>
+        </div>
+
+        <label>Service or package *
+          <select name="target" [(ngModel)]="f.target">
+            <option value="">Choose one</option>
+            <optgroup label="Packages">
+              @for (p of packages(); track p.id) {
+                <option [value]="'package:' + p.id">{{ p.name_en }} · {{ p.price_sar }} SR</option>
+              }
+            </optgroup>
+            <optgroup label="Services">
+              @for (s of services(); track s.id) {
+                <option [value]="'service:' + s.id">{{ s.name_en }} · {{ s.price_sar }} SR</option>
+              }
+            </optgroup>
+          </select>
+        </label>
+
+        <div class="row">
+          <label>Preferred date *
+            <input name="date" type="date" [min]="today" [(ngModel)]="f.date">
+          </label>
+          <label>Preferred time *
+            <input name="time" type="time" [(ngModel)]="f.time">
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Area in Riyadh *
+            <input name="area" [(ngModel)]="f.area" placeholder="e.g. Al Olaya">
+          </label>
+          <label>Number of people
+            <input name="people_count" type="number" min="1" max="20" [(ngModel)]="f.people_count">
+          </label>
+        </div>
+
+        <label>Address
+          <input name="address" [(ngModel)]="f.address" autocomplete="street-address">
+        </label>
+
+        <label>Google Maps link (optional)
+          <input name="map_link" type="url" placeholder="https://maps.google.com/..." [(ngModel)]="f.map_link">
+        </label>
+
+        <label>Therapist preference
+          <select name="therapist_pref" [(ngModel)]="f.therapist_pref">
+            <option value="any">No preference</option>
+            <option value="female">Female therapist</option>
+            <option value="male">Male therapist</option>
+          </select>
+        </label>
+
+        <label>Notes (allergies, injuries, access instructions)
+          <textarea name="guest_notes" rows="3" [(ngModel)]="f.guest_notes"></textarea>
+        </label>
+
+        <!-- Spam trap: real guests never see or fill this -->
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" [(ngModel)]="f.website">
+
+        @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+        <button class="btn" type="submit" [disabled]="state() === 'sending'">
+          {{ state() === 'sending' ? 'Sending...' : 'Send request' }}
+        </button>
+      </form>
+    }
+  </div>
+</section>

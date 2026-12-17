@@ -284,3 +284,21 @@ footer p { margin: 0; }
 }
 .hero { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .bgvid { display: none; } }
+
+/* hero: background video under a green shade */
+.band { position: relative; isolation: isolate; }
+.bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.band::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(to top, var(--bg), transparent 30%),
+    linear-gradient(90deg, rgba(6, 26, 18, 0.88) 25%, rgba(6, 26, 18, 0.15) 80%);
+}
+@media (max-width: 860px) {
+  .band::after { background: linear-gradient(to top, var(--bg), rgba(6, 26, 18, 0.72) 30%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-video { display: none; }
+}
+
+.arch { width: min(70%, 280px); }

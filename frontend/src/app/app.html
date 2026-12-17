@@ -12,6 +12,10 @@
 </nav>
 
 <header class="band" id="top">
+  <video class="bg-video" [muted]="true" autoplay loop playsinline preload="metadata"
+         aria-hidden="true" tabindex="-1">
+    <source src="img/bg.mp4" type="video/mp4">
+  </video>
   <video class="bgvid" autoplay muted loop playsinline preload="metadata" poster="img/bg-poster.webp" aria-hidden="true"><source src="img/bg.mp4" type="video/mp4"></video>
   <div class="hero">
     <div class="copy">
@@ -24,7 +28,7 @@
         <a class="btn outline" [href]="wa('Hello Snood Spa, I would like to book a session.')" target="_blank" rel="noopener">Message on WhatsApp</a>
       </div>
     </div>
-    <div class="arch">
+ <div class="arch">
       <img src="img/hero.webp" width="960" height="960" fetchpriority="high"
            alt="Snood Spa Home Wellness logo with candles, flowers and spa stones">
     </div>
